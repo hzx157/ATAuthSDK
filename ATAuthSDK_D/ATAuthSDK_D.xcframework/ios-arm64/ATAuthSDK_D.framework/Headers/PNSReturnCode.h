@@ -11,7 +11,11 @@
 
 #import <Foundation/Foundation.h>
 
-#pragma mark - 该返回码为阿里云号码认证SDK⾃身的返回码，请注意600011及600012错误内均含有运营商返回码，具体错误在碰到之后查阅 https://help.aliyun.com/document_detail/85351.html?spm=a2c4g.11186623.6.561.32a7360cxvWk6H
+#pragma mark - 阿里云号码认证SDK返回码
+
+/// 运营商失败时，可通过600011及600012中的innerCode、innerMsg查看运营商错误。
+/// SDK本地构建token失败时，600011的innerCode、innerMsg可为空。
+/// 运营商错误码说明：https://help.aliyun.com/document_detail/85351.html?spm=a2c4g.11186623.6.561.32a7360cxvWk6H
 
 
 /// 接口成功
@@ -27,6 +31,7 @@ static NSString * const PNSCodeUnknownOperator = @"600009";
 /// 未知异常
 static NSString * const PNSCodeUnknownError = @"600010";
 /// 获取token失败
+/// 注意：SDK本地构建token失败（如加密失败）时同样返回该码，此时innerCode、innerMsg为空，不包含运营商返回码
 static NSString * const PNSCodeGetTokenFailed = @"600011";
 /// 预取号失败
 static NSString * const PNSCodeGetMaskPhoneFailed = @"600012";
